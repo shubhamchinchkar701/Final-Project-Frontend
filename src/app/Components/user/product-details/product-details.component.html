@@ -1,0 +1,64 @@
+<p>product-details works!</p>
+
+
+
+
+<div *ngIf="product" class="container mt-3">
+  <div class="row g-3">
+
+    <!-- LEFT: IMAGES -->
+    <div class="col-md-6">
+
+      <!-- MAIN IMAGE -->
+      <img [src]="selectedImage || product.images?.[0]?.imageUrl"
+           class="img-fluid rounded shadow-sm mb-3"
+           style="height:350px; width:100%; object-fit:cover;">
+
+      <!-- THUMBNAILS -->
+      <div class="d-flex gap-2 flex-wrap">
+        <img *ngFor="let img of product.images"
+             [src]="img.imageUrl"
+             (click)="selectImage(img.imageUrl)"
+             class="rounded"
+             style="height:70px; width:70px; object-fit:cover; cursor:pointer; border:2px solid #ddd;">
+      </div>
+
+    </div>
+
+    <!-- RIGHT: DETAILS -->
+    <div class="col-md-6 d-flex flex-column">
+
+      <h3 class="fw-bold">{{ product.name }}</h3>
+
+      <p class="text-muted mb-1">
+        Category: {{ product.category?.name }}
+      </p>
+
+      <p class="text-muted mb-2">
+        Farmer: {{ product.farmer?.name }}
+      </p>
+
+      <h4 class="text-success fw-bold mb-3">
+        {{ product.price | currency:'INR' }}
+      </h4>
+
+      <button class="btn btn-outline-success w-50 mb-4">
+        Add to Cart
+      </button>
+
+      <!-- SPECIFICATIONS -->
+      <div *ngIf="product.specifications?.length">
+        <h5 class="fw-bold mb-2">Specifications</h5>
+
+        <table class="table table-bordered table-sm">
+          <tr *ngFor="let spec of product.specifications">
+            <th>{{ spec.name }}</th>
+            <td>{{ spec.value }}</td>
+          </tr>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+</div>

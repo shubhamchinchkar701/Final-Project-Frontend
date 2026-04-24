@@ -1,0 +1,88 @@
+<div class="d-flex flex-column min-vh-100 main-wrapper">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top py-3">
+    <div class="container">
+
+      <a class="navbar-brand fw-bold text-white fs-4">
+        🌾 Kisan <span class="text-warning">Link</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button"
+              data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between">
+
+        <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-3">
+
+          <li class="nav-item">
+            <a class="nav-link fw-semibold px-2 text-white" routerLink="/">🏠 Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link fw-semibold px-2 text-white">ℹ️ About</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link fw-semibold px-2 text-white" routerLink="/enquiry">📩 Enquiry</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link fw-semibold px-2 text-white" routerLink="/product"> 🛒 Product</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle fw-semibold px-2 text-white" data-bs-toggle="dropdown">
+              🚜 Modern Farming
+            </a>
+            <ul class="dropdown-menu shadow border-0">
+              <li><a class="dropdown-item" routerLink="/modern/agri-robotics">🤖 Agriculture Robotics</a></li>
+              <li><a class="dropdown-item" routerLink="/modern/aeroponics">🌫️ Aeroponics</a></li>
+              <li><a class="dropdown-item" routerLink="/modern/greenhouse">🌱 Greenhouse</a></li>
+              <li><a class="dropdown-item" routerLink="/modern/hydroponics">💧 Hydroponics</a></li>
+              <li><a class="dropdown-item" routerLink="/modern/precision-farming">📡 Precision Farming</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link fw-semibold px-2 text-white" routerLink="/contact">📞 Contact Us</a>
+          </li>
+
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+
+          <div class="card text-center shadow-sm border-0 px-3 py-2">
+            <div class="fw-bold text-success">🌿 FARMER</div>
+            <small>
+              <a routerLink="/farmer-login" class="text-decoration-none">Login</a> |
+              <a routerLink="/farmer-register" class="text-decoration-none">Register</a>
+            </small>
+          </div>
+
+          <div class="card text-center shadow-sm border-0 px-3 py-2">
+            <div class="fw-bold text-primary">👤 CUSTOMER</div>
+            <small>
+              <a routerLink="/login" class="text-decoration-none">Login</a> |
+              <a routerLink="/signUp" class="text-decoration-none">Sign Up</a>
+            </small>
+          </div>
+
+          <button (click)="toggleDarkMode()" class="btn btn-dark rounded-circle d-flex align-items-center justify-content-center" style="width:42px;height:42px;">
+            🌙
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <div class="container flex-grow-1 my-4">
+    <router-outlet>
+      
+    </router-outlet>
+  </div>
+
+</div>

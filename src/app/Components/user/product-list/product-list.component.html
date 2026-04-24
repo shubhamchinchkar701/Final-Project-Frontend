@@ -1,0 +1,77 @@
+<div class="container-fluid mt-3">
+  <div class="row gx-2"> <!-- ✅ FIXED GAP -->
+
+    <!-- LEFT: CATEGORY SIDEBAR -->
+    <div class="col-md-3 col-lg-3">
+      <div class="category-sidebar">
+        <h5 class="text-center p-3 mb-0">Categories</h5>
+
+        <div class="category-scroll p-3">
+          <div class="row g-3">
+            <div *ngFor="let c of categories" class="col-12">
+              <div class="card shadow-sm category-card" (click)="selectCategory(c)">
+                <img [src]="c.imageurl" style="height:100px; object-fit: cover;">
+                <div class="card-body text-center p-2">
+                  <h6>{{c.name}}</h6>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+
+    <!-- RIGHT: PRODUCTS DISPLAY -->
+    <div class="col-md-9 col-lg-9">
+
+      <h4 *ngIf="selectedCategory" class="mb-3">
+        {{ selectedCategory.name }} Products
+      </h4>
+
+      <div class="row g-3">
+        <div *ngFor="let p of productList" class="col-md-3">
+
+          <div class="card shadow-sm h-100">
+
+            <!-- safer image -->
+            <img *ngIf="p.images?.length" [src]="p.images[0].imageUrl" class="card-img-top"
+              style="height:200px; object-fit:cover;">
+
+            <div class="card-body">
+              <h6>{{p.name}}</h6>
+
+              <p class="text-success fw-bold">
+                {{ p.price | currency:'INR' }}
+              </p>
+
+              <div *ngFor="let s of p.specifications">
+                {{ s.name }} : {{ s.value }}
+              </div>
+
+              <p> Farmer : {{p.farmer.name}}</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-outline-success w-100" [routerLink]="['/product', p.id]">
+
+                View More
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div *ngIf="productList.length === 0 && selectedCategory" class="text-center mt-5 text-muted">
+        No products found select category ....
+      </div>
+
+    </div>
+
+  </div>
+</div>

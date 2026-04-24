@@ -1,0 +1,10 @@
+.category-sidebar {
+  height: 100vh;
+  border-right: 1px solid #ddd;
+  background: #fff;
+}
+
+.category-scroll {
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+}

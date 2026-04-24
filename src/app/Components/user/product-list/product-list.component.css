@@ -1,0 +1,18 @@
+.category-sidebar {
+  width: 230px;
+         
+  position: fixed;
+  left: 0;
+  top: 70px;
+  bottom: 0;
+
+  background: #f8f9fa;
+  border-right: 1px solid #ddd;
+
+  overflow-y: auto;     /*  scrolling vercally */
+
+}
+
+.col-md-9 {
+  margin-left: 240px; /* same as sidebar width */
+}
